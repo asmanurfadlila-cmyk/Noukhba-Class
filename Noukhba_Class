@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noukhba Class — Tahsin, Tahfidz & Bahasa Arab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy-rose: #8E424A;
+      --dusty-mauve: #A26E6C;
+      --blush-pink: #F9DCD6;
+      --soft-rose: #EED1CC;
+      --warm-beige: #DBBAAF;
+      --ivory-white: #F7F7F8;
+      --white: #FFFFFF;
+      --text-dark: #4A2529;
+      --text-muted: #785457;
+      --shadow-soft: 0 12px 32px rgba(142, 66, 74, 0.08);
+      --shadow-hover: 0 18px 40px rgba(142, 66, 74, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--ivory-white);
+      color: var(--text-dark);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.2px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 247, 248, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(219, 186, 175, 0.45);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-img {
+      height: 44px;
+      width: auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .logo-fallback {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--burgundy-rose);
+    }
+
+    .logo-fallback span {
+      color: var(--dusty-mauve);
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--burgundy-rose);
+    }
+
+    .btn-nav {
+      background-color: var(--burgundy-rose);
+      color: var(--white) !important;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(142, 66, 74, 0.22);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-nav:hover {
+      background-color: #77343B;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(160deg, var(--blush-pink) 0%, var(--ivory-white) 62%, var(--soft-rose) 100%);
+      padding: 76px 24px 88px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .badge-part {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--white);
+      color: var(--burgundy-rose);
+      border: 1px solid var(--warm-beige);
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(142, 66, 74, 0.06);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.35rem);
+      line-height: 1.18;
+      color: var(--burgundy-rose);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--dusty-mauve);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background-color: var(--burgundy-rose);
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(142, 66, 74, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #77343B;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: var(--white);
+      color: var(--burgundy-rose);
+      border: 1.5px solid var(--dusty-mauve);
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--blush-pink);
+    }
+
+    .hero-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(219, 186, 175, 0.55);
+    }
+
+    .hero-card img {
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+      margin-bottom: 18px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--warm-beige);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      color: var(--burgundy-rose);
+      font-size: 1.15rem;
+    }
+
+    .stat-item span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Section General */
+    section {
+      padding: 76px 24px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--burgundy-rose);
+      background-color: var(--blush-pink);
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+      color: var(--burgundy-rose);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .about-card {
+      background: var(--white);
+      padding: 28px 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(219, 186, 175, 0.45);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease;
+    }
+
+    .about-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .about-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background-color: var(--blush-pink);
+      color: var(--burgundy-rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      margin-bottom: 16px;
+    }
+
+    .about-card h3 {
+      color: var(--burgundy-rose);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .about-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* Programs / Promo Ads */
+    .programs-section {
+      background: linear-gradient(180deg, var(--soft-rose) 0%, var(--ivory-white) 100%);
+    }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+    }
+
+    .promo-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(219, 186, 175, 0.55);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .promo-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .promo-banner {
+      padding: 28px 24px 22px;
+      color: var(--white);
+      position: relative;
+    }
+
+    .promo-banner.tahsin {
+      background: linear-gradient(135deg, var(--burgundy-rose), #B35C65);
+    }
+
+    .promo-banner.tahfidz {
+      background: linear-gradient(135deg, var(--dusty-mauve), var(--burgundy-rose));
+    }
+
+    .promo-banner.arab {
+      background: linear-gradient(135deg, #9C5A5C, var(--warm-beige));
+    }
+
+    .promo-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: 0.4px;
+    }
+
+    .promo-banner h3 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+
+    .promo-banner p {
+      font-size: 0.92rem;
+      opacity: 0.95;
+    }
+
+    .promo-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .promo-list {
+      list-style: none;
+      margin-bottom: 22px;
+    }
+
+    .promo-list li {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 10px;
+      font-size: 0.93rem;
+      color: var(--text-dark);
+    }
+
+    .promo-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--burgundy-rose);
+      font-weight: 700;
+    }
+
+    .promo-cta {
+      display: block;
+      text-align: center;
+      background-color: var(--blush-pink);
+      color: var(--burgundy-rose);
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .promo-cta:hover {
+      background-color: var(--burgundy-rose);
+      color: var(--white);
+    }
+
+    /* Registration Section */
+    .register-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .format-box, .form-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid rgba(219, 186, 175, 0.55);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .format-box h3, .form-box h3 {
+      color: var(--burgundy-rose);
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .format-box p, .form-box p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+    }
+
+    .code-template {
+      background-color: var(--ivory-white);
+      border: 1.5px dashed var(--dusty-mauve);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      white-space: pre-line;
+      margin-bottom: 18px;
+      line-height: 1.75;
+    }
+
+    .btn-copy {
+      background-color: var(--soft-rose);
+      color: var(--burgundy-rose);
+      border: none;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-right: 10px;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--warm-beige);
+    }
+
+    .copy-feedback {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--burgundy-rose);
+      margin-left: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--soft-rose);
+      background-color: var(--ivory-white);
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--text-dark);
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--burgundy-rose);
+      background-color: var(--white);
+    }
+
+    .btn-wa-submit {
+      width: 100%;
+      background-color: var(--burgundy-rose);
+      color: var(--white);
+      border: none;
+      padding: 14px;
+      border-radius: var(--radius-pill);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(142, 66, 74, 0.24);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-wa-submit:hover {
+      background-color: #77343B;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--burgundy-rose);
+      color: var(--ivory-white);
+      padding: 46px 24px 28px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .footer-sub {
+      color: var(--blush-pink);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .footer-links a {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .copyright {
+      font-size: 0.82rem;
+      color: rgba(247, 247, 248, 0.78);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 18px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Floating WA */
+    .float-wa {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background-color: var(--burgundy-rose);
+      color: var(--white);
+      padding: 13px 20px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 26px rgba(142, 66, 74, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 99;
+      transition: transform 0.2s ease;
+    }
+
+    .float-wa:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-inner, .register-wrap {
+        grid-template-columns: 1fr;
+      }
+      nav a:not(.btn-nav) {
+        display: none;
+      }
+      .hero {
+        padding: 48px 20px 64px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo-wrap">
+        <img src="logo.png" alt="Logo Noukhba Class" class="logo-img" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+        <div id="logoFallback" class="logo-fallback" style="display:none;">
+          🌸 Noukhba <span>Class</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#program">Program</a>
+        <a href="#pendaftaran">Pendaftaran</a>
+        <a href="https://wa.me/6285139511794" target="_blank" class="btn-nav">Hubungi WA</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge-part">✨ Part of @noukhba_alamal</div>
+        <h1>Belajar Al-Qur'an & Bahasa Arab <span>Lebih Terarah</span></h1>
+        <p>
+          Selamat datang di <strong>Noukhba Class</strong> (@noukhba_class), lembaga pembelajaran khusus program
+          <strong>Tahsin</strong>, <strong>Tahfidz</strong>, dan <strong>Bahasa Arab</strong> dengan bimbingan hangat,
+          metode bertahap, dan lingkungan belajar yang suportif.
+        </p>
+        <div class="hero-actions">
+          <a href="#pendaftaran" class="btn-primary">Daftar Sekarang</a>
+          <a href="https://instagram.com/noukhba_class" target="_blank" class="btn-secondary">Instagram @noukhba_class</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img src="logo.png" alt="Noukhba Class" onerror="this.style.display='none';">
+        <h3 class="brand-font" style="color: var(--burgundy-rose); font-size: 1.5rem; margin-bottom: 6px;">Noukhba Class</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Lembaga Pembelajaran Al-Qur'an & Bahasa Arab</p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>Tahsin</strong>
+            <span>Perbaikan Bacaan</span>
+          </div>
+          <div class="stat-item">
+            <strong>Tahfidz</strong>
+            <span>Setoran Hafalan</span>
+          </div>
+          <div class="stat-item">
+            <strong>B. Arab</strong>
+            <span>Aktif & Kaidah</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Kami -->
+  <section id="tentang">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Profil Lembaga</span>
+        <h2>Mengapa Belajar di Noukhba Class?</h2>
+        <p>Kami hadir membantu setiap peserta membangun fondasi Al-Qur'an dan Bahasa Arab dengan nyaman dan istiqomah.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-icon">📖</div>
+          <h3>Kurikulum Terstruktur</h3>
+          <p>Materi disusun bertahap dari tingkat dasar hingga lanjutan agar mudah diikuti oleh pemula maupun yang ingin muraja'ah.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">🤝</div>
+          <h3>Bimbingan Intensif</h3>
+          <p>Suasana kelas yang akrab dan suportif dengan koreksi langsung dari pengajar pada setiap sesi pertemuan.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">⏰</div>
+          <h3>Jadwal Fleksibel</h3>
+          <p>Pilihan waktu belajar yang menyesuaikan kesibukan harian sehingga Anda bisa tetap konsisten menuntut ilmu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Iklan Program -->
+  <section id="program" class="programs-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Program Unggulan</span>
+        <h2>Pilih Kelas yang Kamu Butuhkan</h2>
+        <p>Pendaftaran batch terbaru telah dibuka! Temukan program terbaik untuk meningkatkan kualitas ibadah dan ilmu Anda.</p>
+      </div>
+
+      <div class="program-grid">
+        <!-- Iklan Tahsin -->
+        <article class="promo-card">
+          <div class="promo-banner tahsin">
+            <span class="promo-pill">PENDAFTARAN DIBUKA</span>
+            <h3>Program Tahsin</h3>
+            <p>Perbaiki bacaan Al-Qur'an sesuai makhraj & tajwid dengan bimbingan sabar dan teliti.</p>
+          </div>
+          <div class="promo-body">
+            <ul class="promo-list">
+              <li>Pendalaman makharijul huruf & sifat huruf</li>
+              <li>Penerapan kaidah tajwid praktis saat tilawah</li>
+              <li>Talaqqi & koreksi bacaan langsung per peserta</li>
+              <li>Cocok untuk pemula maupun pemantapan</li>
+            </ul>
+            <a href="https://wa.me/6285139511794?text=Assalamu'alaikum%20Admin%20Noukhba%20Class%2C%20saya%20tertarik%20mendaftar%20Program%20Tahsin." target="_blank" class="promo-cta">
+              Daftar Kelas Tahsin →
+            </a>
+          </div>
+        </article>
+
+        <!-- Iklan Tahfidz -->
+        <article class="promo-card">
+          <div class="promo-banner tahfidz">
+            <span class="promo-pill">BATCH TERBARU</span>
+            <h3>Program Tahfidz</h3>
+            <p>Wujudkan impian menghafal Al-Qur'an dengan target terukur & pendampingan muraja'ah.</p>
+          </div>
+          <div class="promo-body">
+            <ul class="promo-list">
+              <li>Target hafalan harian & pekanan yang realistis</li>
+              <li>Setoran ziyadah & muraja'ah rutin bersama pengajar</li>
+              <li>Tips menjaga hafalan agar tetap mutqin</li>
+              <li>Motivasi & evaluasi perkembangan berkala</li>
+            </ul>
+            <a href="https://wa.me/6285139511794?text=Assalamu'alaikum%20Admin%20Noukhba%20Class%2C%20saya%20tertarik%20mendaftar%20Program%20Tahfidz." target="_blank" class="promo-cta">
+              Daftar Kelas Tahfidz →
+            </a>
+          </div>
+        </article>
+
+        <!-- Iklan Bahasa Arab -->
+        <article class="promo-card">
+          <div class="promo-banner arab">
+            <span class="promo-pill">KELAS FAVORIT</span>
+            <h3>Program Bahasa Arab</h3>
+            <p>Kuasai bahasa Al-Qur'an dari dasar dengan metode mudah dipahami & aplikatif.</p>
+          </div>
+          <div class="promo-body">
+            <ul class="promo-list">
+              <li>Penguasaan kosakata (mufradat) harian</li>
+              <li>Dasar-dasar percakapan (muhadatsah) aktif</li>
+              <li>Pemahaman kaidah Nahwu & Shorof bertahap</li>
+              <li>Latihan membaca & memahami teks Arab</li>
+            </ul>
+            <a href="https://wa.me/6285139511794?text=Assalamu'alaikum%20Admin%20Noukhba%20Class%2C%20saya%20tertarik%20mendaftar%20Program%20Bahasa%20Arab." target="_blank" class="promo-cta">
+              Daftar Kelas Bahasa Arab →
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pendaftaran -->
+  <section id="pendaftaran">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Alur Pendaftaran</span>
+        <h2>Daftar Sekarang via WhatsApp</h2>
+        <p>Salin format pendaftaran di bawah ini atau langsung isi formulir otomatis untuk terhubung ke admin kami.</p>
+      </div>
+
+      <div class="register-wrap">
+        <!-- Format Copy -->
+        <div class="format-box">
+          <h3>Format Pendaftaran</h3>
+          <p>Klik tombol salin lalu kirimkan ke WhatsApp <strong>+62 851-3951-1794</strong>:</p>
+          <div class="code-template" id="formatTemplate">Assalamu'alaikum Admin Noukhba Class,
+Saya ingin mendaftar program belajar:
+
+• Nama Lengkap :
+• Usia / Domisili :
+• Program Pilihan : (Tahsin / Tahfidz / Bahasa Arab)
+• Tingkat Kemampuan : (Dasar / Menengah / Lanjutan)
+• Nomor WhatsApp :
+• Alasan / Harapan :
+
+Jazakumullahu khairan.</div>
+          <button type="button" class="btn-copy" onclick="copyFormat()">Salin Format</button>
+          <span class="copy-feedback" id="copyFeedback"></span>
+        </div>
+
+        <!-- Form Interaktif -->
+        <div class="form-box">
+          <h3>Formulir Cepat ke WhatsApp</h3>
+          <p>Isi data singkat di bawah, pesan akan otomatis terformat ke WhatsApp admin.</p>
+          <form onsubmit="kirimWA(event)">
+            <div class="form-group">
+              <label for="nama">Nama Lengkap</label>
+              <input type="text" id="nama" required placeholder="Contoh: Aisyah Putri">
+            </div>
+            <div class="form-group">
+              <label for="domisili">Usia / Domisili</label>
+              <input type="text" id="domisili" required placeholder="Contoh: 20 tahun / Jakarta">
+            </div>
+            <div class="form-group">
+              <label for="pilihan">Program Pilihan</label>
+              <select id="pilihan" required>
+                <option value="Tahsin">Tahsin</option>
+                <option value="Tahfidz">Tahfidz</option>
+                <option value="Bahasa Arab">Bahasa Arab</option>
+                <option value="Tahsin & Tahfidz">Tahsin & Tahfidz</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="level">Tingkat Kemampuan</label>
+              <select id="level" required>
+                <option value="Dasar / Pemula">Dasar / Pemula</option>
+                <option value="Menengah">Menengah</option>
+                <option value="Lanjutan">Lanjutan</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="catatan">Harapan / Catatan (Opsional)</label>
+              <textarea id="catatan" rows="2" placeholder="Contoh: Ingin lancar bacaan & tajwid"></textarea>
+            </div>
+            <button type="submit" class="btn-wa-submit">Kirim Pendaftaran ke WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand">Noukhba Class</div>
+    <div class="footer-sub">Part of @noukhba_alamal • Tahsin, Tahfidz & Bahasa Arab</div>
+    <div class="footer-links">
+      <a href="https://instagram.com/noukhba_class" target="_blank">Instagram: @noukhba_class</a>
+      <a href="https://instagram.com/noukhba_alamal" target="_blank">Part of: @noukhba_alamal</a>
+      <a href="https://wa.me/6285139511794" target="_blank">WhatsApp: +6285139511794</a>
+    </div>
+    <div class="copyright">
+      © 2026 Noukhba Class. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Floating WA Button -->
+  <a href="https://wa.me/6285139511794?text=Assalamu'alaikum%20Admin%20Noukhba%20Class%2C%20saya%20ingin%20bertanya%20tentang%20program%20belajar." target="_blank" class="float-wa">
+    💬 Chat Admin
+  </a>
+
+  <script>
+    function copyFormat() {
+      const text = document.getElementById('formatTemplate').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const fb = document.getElementById('copyFeedback');
+        fb.textContent = 'Format berhasil disalin!';
+        setTimeout(() => { fb.textContent = ''; }, 2500);
+      });
+    }
+
+    function kirimWA(event) {
+      event.preventDefault();
+      const nama = document.getElementById('nama').value.trim();
+      const domisili = document.getElementById('domisili').value.trim();
+      const pilihan = document.getElementById('pilihan').value;
+      const level = document.getElementById('level').value;
+      const catatan = document.getElementById('catatan').value.trim() || '-';
+
+      const pesan = `Assalamu'alaikum Admin Noukhba Class,\nSaya ingin mendaftar program belajar:\n\n• Nama Lengkap : ${nama}\n• Usia / Domisili : ${domisili}\n• Program Pilihan : ${pilihan}\n• Tingkat Kemampuan : ${level}\n• Harapan / Catatan : ${catatan}\n\nJazakumullahu khairan.`;
+
+      const url = `https://wa.me/6285139511794?text=${encodeURIComponent(pesan)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
